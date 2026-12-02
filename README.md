@@ -99,7 +99,7 @@ These steps should be run inside the container you started in the previous step.
 
     To see the output from each conformance check, run:
     ```bash
-    cat
+    cat data/jw_480km/log.atmosphere.0000.out
     ```
 
     Right before the atmosphere core finishes, you should see:
@@ -131,4 +131,27 @@ These steps should be run inside the container you started in the previous step.
        Finished running the atmosphere core
     ********************************************************
     ```
+---
+
+## Run the simple configuration
+
+Next, let's try swapping out the conformance tests with the simple toy parameterization set from
+this repo.
+
+0. If you haven't yet downloaded the data while in the container, run:
+   ```bash
+   quacs/download_data.sh data
+   ```
+
+1. Run the simple toy configuration with `NPROC` cores with:
+   ```bash
+   quacs-toy-config/simple/run_simple_config.sh [NPROC]
+   ```
+
+   Without the conformance tests enabled, the output will look like a regular MPAS
+   run, but you should see the new QUACS variables in the output file:
+   ```bash
+   ncdump data/jw_480km/output.nc -v foo
+   ```
+
 ---
