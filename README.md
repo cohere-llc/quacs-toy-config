@@ -13,7 +13,7 @@ To follow these instructions, you will need to have:
   installed and running
 * [git](https://git-scm.com/install/)
 
-## Building and running the toy configuration in CheMPAS-A
+## Building CheMPAS-A and toy-config images
 
 ### Clone the CheMPAS-A repo and build the CheMPAS inage
 
@@ -53,18 +53,29 @@ To follow these instructions, you will need to have:
    docker build -t quacs-toy -f Containerfile .
    ```
 
-   This step should be fast. This step is needed simply to have an image that includes
+   This step is needed simply to have an image that includes
    both the pre-built CheMPAS-A and the configuration and paramterization files
-   for `quacs-toy-config`.
+   for `quacs-toy-config`, and to load some extra dependencies we'll use for
+   visualizing the output.
 
 2. Next, start up a container from the `quacs-toy` image and prceed to the next step:
    ```bash
-   docker run -it quacs-toy bash
+   mkdir -p output
+   docker run -v "$(pwd)"/output:/output -it quacs-toy bash
    ```
+
+   The `-v` argument mounts a local folder in the `quacs-toy-config` folder named
+   `output` to a folder of the same name in the root of the container. You can use
+   this to access images plotted from MPAS output locally.
 
 ---
 
-## Download data and run the JW baroclinic wave scenario with QUACS conformance checks
+## Running simulations
+
+The build steps only need to be run once. The following sets of instructions do not
+need to be run sequentially.
+
+### Download data and run the JW baroclinic wave scenario with QUACS conformance checks
 
 These steps should be run inside the container you started in the previous step.
 
@@ -133,7 +144,7 @@ These steps should be run inside the container you started in the previous step.
     ```
 ---
 
-## Run the simple configuration
+### Run the simple configuration
 
 Next, let's try swapping out the conformance tests with the simple toy parameterization set from
 this repo.
@@ -154,4 +165,23 @@ this repo.
    ncdump data/jw_480km/output.nc -v foo
    ```
 
+2. Plot the output and save it to the mounted folder:
+   ```bash
+   python3 quacs-toy-config/simple/plot_output.py --outdir /output
+   ```
+
+   You should see two images in the output folder that compare `pressure_base`,
+   `foo`, and `bar`:
+
+   ![Column Averages](simple/expected_plots/column_average.png)
+
+   ![profiles](simple/expected_plots/profiles.png)
+
+4. Have fun!
+   Go ahead and modify the parameterizations and see what happens. If you
+   change the in the running container, you only need to re-run the
+   `run_simple.sh` script and replot the output. If you change them locally,
+   you'll need to rebuild just the `quacs-toy` image to pull the changes
+   into the container.
+   
 ---
