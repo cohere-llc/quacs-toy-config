@@ -264,7 +264,8 @@ touch stream_list.atmosphere.diag_ugwp
 echo "=== Running JW baroclinic wave (1 day, 480-km mesh) ==="
 if ! mpirun ${MPIRUN_OPTS} ./atmosphere_model; then
     echo "ERROR: atmosphere_model failed" >&2
-    cat log.atmosphere.0000.err 2>/dev/null || tail -20 log.atmosphere.0000.out
+    tail -20 log.atmosphere.0000.out
+    cat log.atmosphere.*.err
     exit 1
 fi
 echo ""

@@ -13,6 +13,9 @@ To follow these instructions, you will need to have:
   installed and running
 * [git](https://git-scm.com/install/)
 
+NOTE: If you are using Docker on Linux, you may need to use `sudo docker` instead
+of `docker` in the following. Probably better to use podman.
+
 ## Building CheMPAS-A and toy-config images
 
 ### Clone the CheMPAS-A repo and build the CheMPAS inage
@@ -39,7 +42,7 @@ To follow these instructions, you will need to have:
 
 3. Next, build CheMPAS-A (this will also take a few minutes):
    ```bash
-   docker build -t chempas --target build -f docker/Containerfile .
+   docker build --target build -t chempas -f docker/Containerfile .
    cd ..
    ```
 ---
@@ -183,5 +186,5 @@ this repo.
    `run_simple.sh` script and replot the output. If you change them locally,
    you'll need to rebuild just the `quacs-toy` image to pull the changes
    into the container.
-   
+
 ---
