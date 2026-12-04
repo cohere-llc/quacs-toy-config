@@ -188,3 +188,54 @@ this repo.
    into the container.
 
 ---
+
+### Run a simplified Chapman configuration with MICM
+
+The `chapman` configuration solves gas-phase chemistry with
+[MICM](https://github.com/NCAR/micm), using the `MicmChemistry` parameterization that
+comes with QUACS. The chemistry forms ozone from oxygen in sunlight:
+
+```
+O2 + light -> O + O
+O + O2 + M -> O3 + M
+O3 + light -> O + O2
+O + O3     -> O2 + O2
+```
+
+0. If you haven't yet downloaded the data while in the container, run:
+   ```bash
+   quacs/download_data.sh data
+   ```
+
+1. Run the Chapman configuration with `NPROC` cores with:
+   ```bash
+   quacs-toy-config/chapman/run_chapman_config.sh [NPROC]
+   ```
+
+   The species are in the output file, with the variables that the parameterizations
+   set:
+   ```bash
+   ncdump -h data/jw_480km/output.nc | grep -E "ozone|oxygen|air_"
+   ```
+
+2. Plot the output and save it to the mounted folder:
+   ```bash
+   python3 quacs-toy-config/chapman/plot_output.py --outdir /output
+   ```
+
+   You should see something like:
+   ```
+   ozone at the start, everywhere:         0.100 mg kg-1
+   ozone at the end, highest level:        0.100 to 5.467 mg kg-1
+   ozone at the end, lowest level:         0.100 mg kg-1
+   largest atomic oxygen at the end:       1.05e-03 mg kg-1
+   smallest and largest oxygen at the end: 0.2314 and 0.2314 kg kg-1
+   ```
+
+   You should also see two images in the output folder:
+
+   ![Ozone profiles](chapman/expected_plots/ozone_profiles.png)
+
+   ![Ozone maps](chapman/expected_plots/ozone_maps.png)
+
+---

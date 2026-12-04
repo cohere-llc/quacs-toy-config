@@ -1,0 +1,32 @@
+# Copyright (C) 2026 University of Arizona and University Corporation for Atmospheric Research
+# SPDX-License-Identifier: Apache-2.0
+"""Sets initial values for gas-phase chemical species."""
+
+import variables
+
+from quacs import QuacsState, attach_variables
+from quacs.accessors import Variable
+
+
+@attach_variables([variables.oxygen.update(), variables.ozone.update()])
+class InitialComposition:
+    """Sets the mass mixing ratios that the chemistry starts from, in every grid cell.
+
+    The chemistry owns the species, so MPAS creates them as zero. This parameterization
+    runs once, before the first time step.
+    """
+
+    name = "initial_composition"
+
+    def __init__(self, oxygen: float = 0.2314, ozone: float = 1.0e-7) -> None:
+        self._oxygen = oxygen
+        self._ozone = ozone
+
+    def run(self, state: QuacsState) -> None:
+        def fill(
+            oxygen: Variable, ozone: Variable, initial_oxygen: float, initial_ozone: float
+        ) -> None:
+            oxygen.set(initial_oxygen)
+            ozone.set(initial_ozone)
+
+        state.for_each_cell(fill, "oxygen", "ozone", self._oxygen, self._ozone)

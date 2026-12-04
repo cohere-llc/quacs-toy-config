@@ -6,7 +6,7 @@
 #
 # Prerequisites:
 #   - init_atmosphere_model and atmosphere_model built
-#   - 480-km mesh downloaded (scripts/download_data.sh)
+#   - 480-km mesh downloaded (quacs/download_data.sh)
 #
 # Usage: ./quacs/run_jw_test.sh [NPROCS]
 #   NPROCS: number of MPI ranks (default: 1)
