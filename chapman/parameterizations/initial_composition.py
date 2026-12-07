@@ -5,7 +5,6 @@
 import variables
 
 from quacs import QuacsState, attach_variables
-from quacs.accessors import Variable
 
 
 @attach_variables([variables.oxygen.update(), variables.ozone.update()])
@@ -24,9 +23,12 @@ class InitialComposition:
 
     def run(self, state: QuacsState) -> None:
         def fill(
-            oxygen: Variable, ozone: Variable, initial_oxygen: float, initial_ozone: float
+            oxygen: variables.oxygen,
+            ozone: variables.ozone,
+            initial_oxygen: float,
+            initial_ozone: float,
         ) -> None:
             oxygen.set(initial_oxygen)
             ozone.set(initial_ozone)
 
-        state.for_each_cell(fill, "oxygen", "ozone", self._oxygen, self._ozone)
+        state.for_each_cell(fill, initial_oxygen=self._oxygen, initial_ozone=self._ozone)

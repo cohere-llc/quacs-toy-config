@@ -89,9 +89,9 @@ def main():
     cells = (TIME_DIM, CELL_DIM, LEVEL_DIM)
     with Dataset(args.output) as ds:
         ds.set_auto_mask(False)
-        ozone = read(ds, "ozone", cells)
-        atomic_oxygen = read(ds, "atomic_oxygen", cells)
-        oxygen = read(ds, "oxygen", cells)
+        ozone = read(ds, "O3", cells)
+        atomic_oxygen = read(ds, "O", cells)
+        oxygen = read(ds, "O2", cells)
         pressure = read(ds, "air_pressure", cells)
         temperature = read(ds, "air_temperature", cells)
         lat = np.degrees(read(ds, "latCell", (CELL_DIM,)))

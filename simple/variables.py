@@ -2,29 +2,22 @@
 # SPDX-License-Identifier: Apache-2.0
 """Variables used by the simple parameterizations."""
 
-from quacs.shapes import GridShape
-from quacs.variables import VariableDefinition
+from quacs import PerCell, PerColumn
 
-base_state_pressure = VariableDefinition(
-    "base_state_pressure",
-    GridShape.CELL,
-    "float",
-    "Pa",
-    "base-state pressure",
-)
 
-foo = VariableDefinition(
-    "foo",
-    GridShape.CELL,
-    "float",
-    "Pa",
-    "fooooo",
-)
+class base_state_pressure(PerCell[float]):
+    """base-state pressure"""
 
-bar = VariableDefinition(
-    "bar",
-    GridShape.COLUMN,
-    "float",
-    "Pa",
-    "baaaar",
-)
+    units = "Pa"
+
+
+class foo(PerCell[float]):
+    """fooooo"""
+
+    units = "Pa"
+
+
+class bar(PerColumn[float]):
+    """baaaar"""
+
+    units = "Pa"

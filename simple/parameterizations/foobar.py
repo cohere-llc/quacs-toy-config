@@ -9,7 +9,7 @@ grid cell. It then sets the column-average `foo` value to `bar`.
 import variables
 
 from quacs import QuacsState, attach_variables
-from quacs.accessors import Column, Variable
+from quacs.accessors import Column
 
 
 @attach_variables(
@@ -29,16 +29,16 @@ class FooBar:
 
     def run(self, state: QuacsState) -> None:
         def set_foo(
-            pressure: Variable,
-            foo: Variable,
+            pressure: variables.base_state_pressure,
+            foo: variables.foo,
         ) -> None:
             """Set foo in each grid cell."""
             foo.set(pressure.get() * 0.001)
 
         def set_bar(
             column: Column,
-            foo: Variable,
-            bar: Variable[int],
+            foo: variables.foo,
+            bar: variables.bar,
         ) -> None:
             """Set bar for each column."""
             avg_foo = 0.0
@@ -52,14 +52,5 @@ class FooBar:
             bar.set(avg_foo / n_foo)
 
         # Apply the parameterization
-        state.for_each_cell(
-            set_foo,
-            "base_state_pressure",
-            "foo",
-        )
-        state.for_each_column(
-            set_bar,
-            "foo",
-            "bar",
-            start="surface",
-        )
+        state.for_each_cell(set_foo)
+        state.for_each_column(set_bar, start="surface")

@@ -5,7 +5,6 @@
 import variables
 
 from quacs import QuacsState, attach_variables
-from quacs.accessors import Variable
 
 GAS_CONSTANT = 8.31446261815324  # J mol-1 K-1
 VAPOR_TO_DRY_AIR_GAS_CONSTANT = 461.6 / 287.0  # R_v / R_d, as in MPAS
@@ -34,17 +33,17 @@ class MpasAir:
 
     def run(self, state: QuacsState) -> None:
         def set_air(
-            moist_potential_temperature: Variable,
-            exner_function: Variable,
-            base_state_pressure: Variable,
-            perturbation_pressure: Variable,
-            scaled_dry_air_density: Variable,
-            vertical_metric: Variable,
-            water_vapor: Variable,
-            air_temperature: Variable,
-            air_pressure: Variable,
-            air_density: Variable,
-            dry_air_density: Variable,
+            moist_potential_temperature: variables.moist_potential_temperature,
+            exner_function: variables.exner_function,
+            base_state_pressure: variables.base_state_pressure,
+            perturbation_pressure: variables.perturbation_pressure,
+            scaled_dry_air_density: variables.scaled_dry_air_density,
+            vertical_metric: variables.vertical_metric,
+            water_vapor: variables.water_vapor,
+            air_temperature: variables.air_temperature,
+            air_pressure: variables.air_pressure,
+            air_density: variables.air_density,
+            dry_air_density: variables.dry_air_density,
         ) -> None:
             potential_temperature = moist_potential_temperature.get() / (
                 1.0 + VAPOR_TO_DRY_AIR_GAS_CONSTANT * water_vapor.get()
@@ -56,17 +55,4 @@ class MpasAir:
             air_density.set(pressure / (GAS_CONSTANT * temperature))
             dry_air_density.set(scaled_dry_air_density.get() * vertical_metric.get())
 
-        state.for_each_cell(
-            set_air,
-            "moist_potential_temperature",
-            "exner_function",
-            "base_state_pressure",
-            "perturbation_pressure",
-            "scaled_dry_air_density",
-            "vertical_metric",
-            "water_vapor",
-            "air_temperature",
-            "air_pressure",
-            "air_density",
-            "dry_air_density",
-        )
+        state.for_each_cell(set_air)

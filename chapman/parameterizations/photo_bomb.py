@@ -7,7 +7,6 @@ import math
 import variables
 
 from quacs import QuacsState, attach_variables
-from quacs.accessors import Variable
 
 
 @attach_variables(
@@ -41,10 +40,10 @@ class PhotoBomb:
 
     def run(self, state: QuacsState) -> None:
         def set_rates(
-            oxygen_photolysis_rate: Variable,
-            ozone_photolysis_rate: Variable,
-            latitude: Variable,
-            air_pressure: Variable,
+            oxygen_photolysis_rate: variables.oxygen_photolysis_rate,
+            ozone_photolysis_rate: variables.ozone_photolysis_rate,
+            latitude: variables.latitude,
+            air_pressure: variables.air_pressure,
             oxygen_rate: float,
             ozone_rate: float,
             pressure_scale: float,
@@ -56,11 +55,7 @@ class PhotoBomb:
 
         state.for_each_cell(
             set_rates,
-            "oxygen_photolysis_rate",
-            "ozone_photolysis_rate",
-            "latitude",
-            "air_pressure",
-            self._oxygen_rate,
-            self._ozone_rate,
-            self._pressure_scale,
+            oxygen_rate=self._oxygen_rate,
+            ozone_rate=self._ozone_rate,
+            pressure_scale=self._pressure_scale,
         )

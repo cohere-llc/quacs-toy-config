@@ -193,7 +193,8 @@ this repo.
 
 The `chapman` configuration solves gas-phase chemistry with
 [MICM](https://github.com/NCAR/micm), using the `MicmChemistry` parameterization that
-comes with QUACS. The chemistry forms ozone from oxygen in sunlight:
+comes with QUACS. Photolysis rate constants are calculated using a custom
+parameterization named `photo-bomb`. The simplified mechanism is:
 
 ```
 O2 + light -> O + O
