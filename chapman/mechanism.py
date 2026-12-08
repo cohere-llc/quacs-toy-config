@@ -10,6 +10,8 @@ The simplified mechanism includes:
     O + O3     -> O2 + O2
 """
 
+import inspect
+
 import musica.mechanism_configuration as mc
 from quacs.micm import MicmChemistry, mass_mixing_ratios
 
@@ -50,7 +52,11 @@ mechanism = mc.Mechanism(
 )
 
 # Convert from 
-MOLAR_MASSES = {"O": 0.0159994, "O2": 0.0319988, "O3": 0.0479982}  # kg mol-1
+MOLAR_MASSES = {
+    cls.name: cls.molar_mass
+    for _, cls in inspect.getmembers(variables, inspect.isclass)
+    if cls.__module__ == variables.__name__ and hasattr(cls, "molar_mass")
+}
 
 chemistry = MicmChemistry(
     mechanism,
@@ -68,4 +74,5 @@ chemistry = MicmChemistry(
     air_density=variables.air_density,
     time_step=variables.time_step,
     conversion=mass_mixing_ratios(variables.dry_air_density, MOLAR_MASSES),
+    name="chapman",
 )
