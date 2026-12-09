@@ -7,14 +7,10 @@ from mechanism import chemistry
 from parameterizations import InitialComposition, MpasAir, PhotoBomb
 
 
-# Every parameterization in the set, in any order.
-parameterizations = [MpasAir(), PhotoBomb(), InitialComposition(), chemistry]
-
-# The parameterizations to run at each CheMPAS hook, in order. `micm` is the name of
-# the `MicmChemistry` parameterization.
+# The parameterizations to run at each CheMPAS hook, in order.
 hooks = {
-    "initial_conditions": ["initial_composition"],
-    "before_dynamics": ["mpas-air", "photo-bomb", "chapman"],
+    "initial_conditions": [InitialComposition()],
+    "before_dynamics": [MpasAir(), PhotoBomb(), chemistry],
 }
 
 # The MPAS names of the variables that MPAS has. `config_dt` is a namelist option:
