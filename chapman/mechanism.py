@@ -11,18 +11,22 @@ The simplified mechanism includes:
 """
 
 import inspect
+from collections.abc import Callable
+from typing import Any
 
 import musica.mechanism_configuration as mc
-from quacs.micm import MicmChemistry, mass_mixing_ratios
+from quacs.micm import MicmChemistry
 
-import variables 
+import species
+import variables
+from species import *
 
 PER_MOLE = 6.02214076e23 * 1.0e-6  # cm3 molecule-1 to m3 mol-1
 
-O = mc.Species(name="O")
-O2 = mc.Species(name="O2")
-O3 = mc.Species(name="O3")
+# third-body species (parameterized by MICM as air density)
 M = mc.Species(name="M", is_third_body=True)
+
+# Phase definitions
 gas = mc.Phase(name="gas", species=[O, O2, O3, M])
 
 mechanism = mc.Mechanism(
@@ -51,28 +55,31 @@ mechanism = mc.Mechanism(
     ],
 )
 
-# Convert from 
-MOLAR_MASSES = {
-    cls.name: cls.molar_mass
-    for _, cls in inspect.getmembers(variables, inspect.isclass)
-    if cls.__module__ == variables.__name__ and hasattr(cls, "molar_mass")
-}
 
-chemistry = MicmChemistry(
-    mechanism,
-    species={
-        "O": variables.atomic_oxygen.own(),
-        "O2": variables.oxygen.own(),
-        "O3": variables.ozone.own(),
-    },
-    rate_parameters={
-        "PHOTO.O2": variables.oxygen_photolysis_rate,
-        "PHOTO.O3": variables.ozone_photolysis_rate,
-    },
-    temperature=variables.air_temperature,
-    pressure=variables.air_pressure,
-    air_density=variables.air_density,
-    time_step=variables.time_step,
-    conversion=mass_mixing_ratios(variables.dry_air_density, MOLAR_MASSES),
-    name="chapman",
-)
+def is_micm_species(obj: Any) -> bool:
+    return isinstance(obj, mc.Species)
+
+
+class Chapman(MicmChemistry):
+
+    def __init__(self, name:str, conversion: Callable) -> None:
+        super().__init__(
+            mechanism,
+            species={
+                s.name: species.host_variables.get(s.name)
+                for _, s in inspect.getmembers(species, is_micm_species)
+            },
+            rate_parameters={
+                rc.name: rc
+                for _, rc in inspect.getmembers(variables, inspect.isclass)
+                if rc.__module__ == variables.__name__
+                and hasattr(rc, "is_rate_constant")
+                and rc.is_rate_constant
+            },
+            temperature=variables.air_temperature,
+            pressure=variables.air_pressure,
+            air_density=variables.air_density,
+            time_step=variables.time_step,
+            conversion=conversion,
+            name=name,
+        )

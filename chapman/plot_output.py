@@ -52,11 +52,11 @@ def plot_profiles(ozone, pressure, temperature, path):
     plt.close(fig)
 
 
-def plot_maps(lon, lat, ozone, atomic_oxygen, path):
-    """Plot maps of ozone and atomic oxygen in the highest level, at the last output time."""
+def plot_maps(lon, lat, ozone, oxygen, path):
+    """Plot maps of ozone and oxygen in the highest level, at the last output time."""
     panels = [
         (MG_PER_KG * ozone[-1, :, -1], "ozone in the highest level [mg kg-1]"),
-        (MG_PER_KG * atomic_oxygen[-1, :, -1], "atomic_oxygen in the highest level [mg kg-1]"),
+        (MG_PER_KG * oxygen[-1, :, -1], "oxygen in the highest level [mg kg-1]"),
     ]
 
     fig, axes = plt.subplots(2, 1, sharex=True, figsize=(9, 7.5), constrained_layout=True)
@@ -89,9 +89,8 @@ def main():
     cells = (TIME_DIM, CELL_DIM, LEVEL_DIM)
     with Dataset(args.output) as ds:
         ds.set_auto_mask(False)
-        ozone = read(ds, "O3", cells)
-        atomic_oxygen = read(ds, "O", cells)
-        oxygen = read(ds, "O2", cells)
+        ozone = read(ds, "ozone", cells)
+        oxygen = read(ds, "oxygen", cells)
         pressure = read(ds, "air_pressure", cells)
         temperature = read(ds, "air_temperature", cells)
         lat = np.degrees(read(ds, "latCell", (CELL_DIM,)))
@@ -102,11 +101,10 @@ def main():
     print(f"ozone at the start, everywhere:         {MG_PER_KG * ozone[0].max():.3f} mg kg-1")
     print(f"ozone at the end, highest level:        {top.min():.3f} to {top.max():.3f} mg kg-1")
     print(f"ozone at the end, lowest level:         {MG_PER_KG * ozone[-1, :, 0].max():.3f} mg kg-1")
-    print(f"largest atomic oxygen at the end:       {MG_PER_KG * atomic_oxygen[-1].max():.2e} mg kg-1")
     print(f"smallest and largest oxygen at the end: {oxygen[-1].min():.4f} and {oxygen[-1].max():.4f} kg kg-1")
 
     plot_profiles(ozone, pressure, temperature, outdir / "ozone_profiles.png")
-    plot_maps(lon, lat, ozone, atomic_oxygen, outdir / "ozone_maps.png")
+    plot_maps(lon, lat, ozone, oxygen, outdir / "ozone_maps.png")
     print(f"Wrote {outdir / 'ozone_profiles.png'} and {outdir / 'ozone_maps.png'}")
 
 

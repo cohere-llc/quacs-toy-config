@@ -230,8 +230,8 @@ cat > streams.atmosphere << 'EOF'
     <var name="air_temperature"/>
     <var name="air_pressure"/>
     <var name="air_density"/>
-    <var name="oxygen_photolysis_rate"/>
-    <var name="ozone_photolysis_rate"/>
+    <var name="PHOTO.O2"/>
+    <var name="PHOTO.O3"/>
 
 </stream>
 

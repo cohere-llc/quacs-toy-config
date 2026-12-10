@@ -2,15 +2,29 @@
 # SPDX-License-Identifier: Apache-2.0
 """CheMPAS configuration for a simplified QUACS Chapman configuration using MICM."""
 
+import inspect
+
+import species
 import variables
-from mechanism import chemistry
+from mechanism import Chapman
 from parameterizations import InitialComposition, MpasAir, PhotoBomb
 
+from quacs.micm import mass_mixing_ratios
+
+# Convert from 
+MOLECULAR_WEIGTHS = {
+    cls.name: cls.molecular_weight_kg_mol
+    for _, cls in inspect.getmembers(species, inspect.isclass)
+    if cls.__module__ == species.__name__ and hasattr(cls, "molecular_weight_kg_mol")
+}
+
+# defines the MICM parameterization for Chapman with the conversion to MPAS species amount units
+chapman = Chapman("chapman", mass_mixing_ratios(variables.dry_air_density, MOLECULAR_WEIGTHS))
 
 # The parameterizations to run at each CheMPAS hook, in order.
 hooks = {
     "initial_conditions": [InitialComposition()],
-    "before_dynamics": [MpasAir(), PhotoBomb(), chemistry],
+    "before_dynamics": [MpasAir(), PhotoBomb(), chapman],
 }
 
 # The MPAS names of the variables that MPAS has. `config_dt` is a namelist option:

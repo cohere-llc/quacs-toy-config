@@ -86,38 +86,14 @@ class dry_air_density(PerCell[float]):
 class oxygen_photolysis_rate(PerCell[float]):
     """Rate of photolysis of molecular oxygen"""
 
+    name = "PHOTO.O2"
     units = "s-1"
+    is_rate_constant = True
 
 
 class ozone_photolysis_rate(PerCell[float]):
     """Rate of photolysis of ozone"""
 
+    name = "PHOTO.O3"
     units = "s-1"
-
-
-class atomic_oxygen(PerCell[float]):
-    """Atomic oxygen mass mixing ratio in dry air"""
-
-    name = "O"
-    units = "kg kg-1"
-    transported = True
-    molar_mass = 0.0159994  # kg mol-1
-
-
-class oxygen(PerCell[float]):
-    """Molecular oxygen mass mixing ratio in dry air"""
-
-    name = "O2"
-    units = "kg kg-1"
-    transported = True
-    molar_mass = 0.0319988  # kg mol-1
-
-
-class ozone(PerCell[float]):
-    """Ozone mass mixing ratio in dry air"""
-
-    name = "O3"
-    units = "kg kg-1"
-    transported = True
-    molar_mass = 0.0479982  # kg mol-1
-
+    is_rate_constant = True
