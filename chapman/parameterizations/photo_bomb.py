@@ -5,7 +5,6 @@
 import math
 
 import variables
-
 from quacs import QuacsState, attach_variables
 
 

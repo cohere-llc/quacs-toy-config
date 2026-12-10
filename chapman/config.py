@@ -8,10 +8,9 @@ import species
 import variables
 from mechanism import Chapman
 from parameterizations import InitialComposition, MpasAir, PhotoBomb
-
 from quacs.micm import mass_mixing_ratios
 
-# Convert from 
+# Convert from
 MOLECULAR_WEIGTHS = {
     cls.name: cls.molecular_weight_kg_mol
     for _, cls in inspect.getmembers(species, inspect.isclass)
@@ -19,7 +18,9 @@ MOLECULAR_WEIGTHS = {
 }
 
 # defines the MICM parameterization for Chapman with the conversion to MPAS species amount units
-chapman = Chapman("chapman", mass_mixing_ratios(variables.dry_air_density, MOLECULAR_WEIGTHS))
+chapman = Chapman(
+    "chapman", mass_mixing_ratios(variables.dry_air_density, MOLECULAR_WEIGTHS)
+)
 
 # The parameterizations to run at each CheMPAS hook, in order.
 hooks = {

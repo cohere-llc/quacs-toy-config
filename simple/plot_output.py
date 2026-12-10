@@ -40,7 +40,9 @@ def plot_profiles(foo, pressure, path):
     )
 
     ax_foo.plot(foo.mean(axis=0), levels, "o-", label="foo")
-    ax_foo.plot(0.001 * pressure.mean(axis=0), levels, "k--", label="0.001 x pressure_base")
+    ax_foo.plot(
+        0.001 * pressure.mean(axis=0), levels, "k--", label="0.001 x pressure_base"
+    )
     ax_foo.set_xlabel("horizontal-mean foo [Pa]")
     ax_foo.set_ylabel("level (1 = surface)")
     ax_foo.legend()
@@ -65,7 +67,9 @@ def plot_maps(lon, lat, foo_column_mean, bar, path):
         (diff, "bar: column-average foo [Pa]", "RdBu_r", -limit, limit),
     ]
 
-    fig, axes = plt.subplots(3, 1, sharex=True, figsize=(9, 11), constrained_layout=True)
+    fig, axes = plt.subplots(
+        3, 1, sharex=True, figsize=(9, 11), constrained_layout=True
+    )
     for ax, (values, title, cmap, lo, hi) in zip(axes, panels):
         points = ax.scatter(lon, lat, c=values, s=12, cmap=cmap, vmin=lo, vmax=hi)
         fig.colorbar(points, ax=ax)
@@ -82,14 +86,22 @@ def plot_maps(lon, lat, foo_column_mean, bar, path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
-        "output", nargs="?", type=Path, default=Path("data/jw_480km/output.nc"),
+        "output",
+        nargs="?",
+        type=Path,
+        default=Path("data/jw_480km/output.nc"),
         help="MPAS output file (default: %(default)s)",
     )
     parser.add_argument(
-        "--time", type=int, default=-1, help="index of the output time to plot (default: last)"
+        "--time",
+        type=int,
+        default=-1,
+        help="index of the output time to plot (default: last)",
     )
     parser.add_argument(
-        "--outdir", type=Path, help="where to write the plots (default: next to the output file)"
+        "--outdir",
+        type=Path,
+        help="where to write the plots (default: next to the output file)",
     )
     args = parser.parse_args()
     outdir = args.outdir or args.output.parent
@@ -105,8 +117,12 @@ def main():
     lon = np.where(lon > 180.0, lon - 360.0, lon)
 
     foo_column_mean = foo.mean(axis=1)
-    print(f"max |foo - 0.001 * pressure_base| = {np.abs(foo - 0.001 * pressure).max():.3e}")
-    print(f"max |bar - column-average foo|    = {np.abs(bar - foo_column_mean).max():.3e}")
+    print(
+        f"max |foo - 0.001 * pressure_base| = {np.abs(foo - 0.001 * pressure).max():.3e}"
+    )
+    print(
+        f"max |bar - column-average foo|    = {np.abs(bar - foo_column_mean).max():.3e}"
+    )
 
     plot_profiles(foo, pressure, outdir / "profiles.png")
     plot_maps(lon, lat, foo_column_mean, bar, outdir / "column_average.png")

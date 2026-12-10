@@ -3,7 +3,6 @@
 """Diagnostic air properties derived from MPAS dynamics outputs."""
 
 import variables
-
 from quacs import QuacsState, attach_variables
 
 GAS_CONSTANT = 8.31446261815324  # J mol-1 K-1

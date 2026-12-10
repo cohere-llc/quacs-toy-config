@@ -3,8 +3,6 @@
 """Species definitions for the Chapman mechanism."""
 
 import musica.mechanism_configuration as mc
-from variables import air_density
-
 from quacs import PerCell, VariableSpec
 from quacs.micm import host_species
 
@@ -22,6 +20,7 @@ O = mc.Species(name="atomic_oxygen")
 
 
 # Long-lived species (registered as per-cell variables with the host model)
+
 
 class oxygen(PerCell[float], mc.Species):
     """Molecular oxygen mixing ratio"""

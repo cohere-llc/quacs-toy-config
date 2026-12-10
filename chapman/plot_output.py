@@ -37,14 +37,21 @@ def plot_profiles(ozone, pressure, temperature, path):
     )
 
     for time in np.linspace(0, ozone.shape[0] - 1, 5).astype(int):
-        ax_ozone.plot(MG_PER_KG * ozone[time].mean(axis=0), mean_pressure, "o-", label=f"hour {time}")
+        ax_ozone.plot(
+            MG_PER_KG * ozone[time].mean(axis=0),
+            mean_pressure,
+            "o-",
+            label=f"hour {time}",
+        )
     ax_ozone.set_xlabel("horizontal-mean ozone [mg kg-1]")
     ax_ozone.set_ylabel("horizontal-mean pressure [hPa]")
     ax_ozone.set_yscale("log")
     ax_ozone.invert_yaxis()
     ax_ozone.legend()
 
-    ax_temperature.plot(temperature[-1].mean(axis=0), mean_pressure, "o-", color="tab:red")
+    ax_temperature.plot(
+        temperature[-1].mean(axis=0), mean_pressure, "o-", color="tab:red"
+    )
     ax_temperature.set_xlabel("horizontal-mean air_temperature [K]")
 
     fig.suptitle("Vertically resolved horizontal means")
@@ -59,7 +66,9 @@ def plot_maps(lon, lat, ozone, oxygen, path):
         (MG_PER_KG * oxygen[-1, :, -1], "oxygen in the highest level [mg kg-1]"),
     ]
 
-    fig, axes = plt.subplots(2, 1, sharex=True, figsize=(9, 7.5), constrained_layout=True)
+    fig, axes = plt.subplots(
+        2, 1, sharex=True, figsize=(9, 7.5), constrained_layout=True
+    )
     for ax, (values, title) in zip(axes, panels):
         points = ax.scatter(lon, lat, c=values, s=12, cmap="viridis")
         fig.colorbar(points, ax=ax)
@@ -76,11 +85,16 @@ def plot_maps(lon, lat, ozone, oxygen, path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
-        "output", nargs="?", type=Path, default=Path("data/jw_480km/output.nc"),
+        "output",
+        nargs="?",
+        type=Path,
+        default=Path("data/jw_480km/output.nc"),
         help="MPAS output file (default: %(default)s)",
     )
     parser.add_argument(
-        "--outdir", type=Path, help="where to write the plots (default: next to the output file)"
+        "--outdir",
+        type=Path,
+        help="where to write the plots (default: next to the output file)",
     )
     args = parser.parse_args()
     outdir = args.outdir or args.output.parent
@@ -98,10 +112,18 @@ def main():
     lon = np.where(lon > 180.0, lon - 360.0, lon)
 
     top = MG_PER_KG * ozone[-1, :, -1]
-    print(f"ozone at the start, everywhere:         {MG_PER_KG * ozone[0].max():.3f} mg kg-1")
-    print(f"ozone at the end, highest level:        {top.min():.3f} to {top.max():.3f} mg kg-1")
-    print(f"ozone at the end, lowest level:         {MG_PER_KG * ozone[-1, :, 0].max():.3f} mg kg-1")
-    print(f"smallest and largest oxygen at the end: {oxygen[-1].min():.4f} and {oxygen[-1].max():.4f} kg kg-1")
+    print(
+        f"ozone at the start, everywhere:         {MG_PER_KG * ozone[0].max():.3f} mg kg-1"
+    )
+    print(
+        f"ozone at the end, highest level:        {top.min():.3f} to {top.max():.3f} mg kg-1"
+    )
+    print(
+        f"ozone at the end, lowest level:         {MG_PER_KG * ozone[-1, :, 0].max():.3f} mg kg-1"
+    )
+    print(
+        f"smallest and largest oxygen at the end: {oxygen[-1].min():.4f} and {oxygen[-1].max():.4f} kg kg-1"
+    )
 
     plot_profiles(ozone, pressure, temperature, outdir / "ozone_profiles.png")
     plot_maps(lon, lat, ozone, oxygen, outdir / "ozone_maps.png")

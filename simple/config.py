@@ -5,9 +5,8 @@
 Set `config_quacs_config_file` to the path of this file
 """
 
-from parameterizations import FooBar
 import variables
-
+from parameterizations import FooBar
 
 # Here we tell QUACS which parameterizations to run at each CheMPAS embedded
 # hook. EVERY hook must be included, even if no parameterizations are run

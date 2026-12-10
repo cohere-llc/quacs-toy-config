@@ -3,7 +3,6 @@
 """Sets initial values for gas-phase chemical species."""
 
 import species
-
 from quacs import QuacsState, attach_variables
 
 
@@ -31,4 +30,6 @@ class InitialComposition:
             oxygen.set(initial_oxygen)
             ozone.set(initial_ozone)
 
-        state.for_each_cell(fill, initial_oxygen=self._oxygen, initial_ozone=self._ozone)
+        state.for_each_cell(
+            fill, initial_oxygen=self._oxygen, initial_ozone=self._ozone
+        )

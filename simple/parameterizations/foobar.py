@@ -7,7 +7,6 @@ grid cell. It then sets the column-average `foo` value to `bar`.
 """
 
 import variables
-
 from quacs import QuacsState, attach_variables
 from quacs.accessors import Column
 
@@ -21,7 +20,7 @@ from quacs.accessors import Column
 )
 class FooBar:
     """Sets `foo` to 1/1000 of the base-state pressure.
-    
+
     Saves column-average `foo` values to `bar`.
     """
 

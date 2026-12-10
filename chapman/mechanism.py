@@ -15,10 +15,9 @@ from collections.abc import Callable
 from typing import Any
 
 import musica.mechanism_configuration as mc
-from quacs.micm import MicmChemistry
-
 import species
 import variables
+from quacs.micm import MicmChemistry
 from species import *
 
 PER_MOLE = 6.02214076e23 * 1.0e-6  # cm3 molecule-1 to m3 mol-1
@@ -61,8 +60,7 @@ def is_micm_species(obj: Any) -> bool:
 
 
 class Chapman(MicmChemistry):
-
-    def __init__(self, name:str, conversion: Callable) -> None:
+    def __init__(self, name: str, conversion: Callable) -> None:
         super().__init__(
             mechanism,
             species={
