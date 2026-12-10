@@ -89,6 +89,8 @@ class oxygen_photolysis_rate(PerCell[float]):
     name = "PHOTO.O2"
     units = "s-1"
     is_rate_constant = True
+    hook_scoped = True
+    clear_at_hook_start = False
 
 
 class ozone_photolysis_rate(PerCell[float]):
@@ -97,3 +99,5 @@ class ozone_photolysis_rate(PerCell[float]):
     name = "PHOTO.O3"
     units = "s-1"
     is_rate_constant = True
+    hook_scoped = True
+    clear_at_hook_start = False
