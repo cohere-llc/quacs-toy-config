@@ -2,11 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 
 from .initial_composition import InitialComposition
-from .mpas_air import MpasAir
 from .photo_bomb import PhotoBomb
 
 __all__ = [
     "InitialComposition",
-    "MpasAir",
     "PhotoBomb",
 ]

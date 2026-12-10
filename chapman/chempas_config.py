@@ -7,10 +7,11 @@ import inspect
 import species
 import variables
 from mechanism import Chapman
-from parameterizations import InitialComposition, MpasAir, PhotoBomb
+from mpas import MpasAir
+from parameterizations import InitialComposition, PhotoBomb
 from quacs.micm import mass_mixing_ratios
 
-# Convert from
+# Convert between MPAS and MUSICA units for species amounts
 MOLECULAR_WEIGTHS = {
     cls.name: cls.molecular_weight_kg_mol
     for _, cls in inspect.getmembers(species, inspect.isclass)
@@ -28,8 +29,9 @@ hooks = {
     "before_dynamics": [MpasAir(), PhotoBomb(), chapman],
 }
 
-# The MPAS names of the variables that MPAS has. `config_dt` is a namelist option:
-# a variable with one value for the whole domain can be mapped to one.
+# The MPAS names of the variables used by this set of parameterizations. `config_dt` is a
+# namelist option. A variable with one value for the whole domain can be mapped to a
+# namelist option in this way.
 names = {
     variables.moist_potential_temperature: "theta_m",
     variables.exner_function: "exner",

@@ -159,7 +159,7 @@ this repo.
 
 1. Run the simple toy configuration with `NPROC` cores with:
    ```bash
-   quacs-toy-config/simple/run_simple_config.sh [NPROC]
+   quacs-toy-config/simple/run_chempas_config.sh [NPROC]
    ```
 
    Without the conformance tests enabled, the output will look like a regular MPAS
@@ -170,7 +170,7 @@ this repo.
 
 2. Plot the output and save it to the mounted folder:
    ```bash
-   python3 quacs-toy-config/simple/plot_output.py --outdir /output
+   python3 quacs-toy-config/simple/mpas/plot_output.py --outdir /output
    ```
 
    You should see two images in the output folder that compare `pressure_base`,
@@ -210,7 +210,7 @@ O + O3     -> O2 + O2
 
 1. Run the Chapman configuration with `NPROC` cores with:
    ```bash
-   quacs-toy-config/chapman/run_chapman_config.sh [NPROC]
+   quacs-toy-config/chapman/run_chempas_config.sh [NPROC]
    ```
 
    The species are in the output file, with the variables that the parameterizations
@@ -221,7 +221,7 @@ O + O3     -> O2 + O2
 
 2. Plot the output and save it to the mounted folder:
    ```bash
-   python3 quacs-toy-config/chapman/plot_output.py --outdir /output
+   python3 quacs-toy-config/chapman/mpas/plot_output.py --outdir /output
    ```
 
    You should see something like:

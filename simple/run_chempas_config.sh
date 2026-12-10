@@ -2,14 +2,13 @@
 # Copyright (C) 2026 University of Arizona and University Corporation for Atmospheric Research
 # SPDX-License-Identifier: Apache-2.0
 #
-# Run the Jablonowski-Williamson baroclinic wave test case on the 480-km mesh.,
-# with simplified Chapman chemistry solved with MICM.
+# Run the Jablonowski-Williamson baroclinic wave test case on the 480-km mesh.
 #
 # Prerequisites:
 #   - init_atmosphere_model and atmosphere_model built
 #   - 480-km mesh downloaded (quacs/download_data.sh)
 #
-# Usage: quacs-toy-config/chapman/run_chapman_config.sh [NPROCS]
+# Usage: ./quacs/run_jw_test.sh [NPROCS]
 #   NPROCS: number of MPI ranks (default: 1)
 set -euo pipefail
 
@@ -145,10 +144,10 @@ cat > namelist.atmosphere << 'EOF'
     config_scalar_vadv_order = 3
     config_theta_adv_order   = 3
     config_scalar_adv_order  = 3
-    config_scalar_advection  = true
+    config_scalar_advection  = false
     config_positive_definite = false
     config_coef_3rd_order = 1.0
-    config_monotonic = true
+    config_monotonic = false
     config_epssm = 0.1
     config_smdiv = 0.1
 /
@@ -192,7 +191,7 @@ cat > namelist.atmosphere << 'EOF'
 /
 
 &quacs
-    config_quacs_config_file = '../../quacs-toy-config/chapman/config.py'
+    config_quacs_config_file = '../../quacs-toy-config/simple/chempas_config.py'
     config_quacs_check_conformance = false
 /
 EOF
@@ -227,11 +226,8 @@ cat > streams.atmosphere << 'EOF'
     <var name="uReconstructZonal"/>
     <var name="uReconstructMeridional"/>
     <var_array name="scalars"/>
-    <var name="air_temperature"/>
-    <var name="air_pressure"/>
-    <var name="air_density"/>
-    <var name="PHOTO.O2"/>
-    <var name="PHOTO.O3"/>
+    <var name="foo"/>
+    <var name="bar"/>
 
 </stream>
 
