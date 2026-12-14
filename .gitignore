@@ -224,3 +224,6 @@ __marimo__/
 
 # output from containerized runs
 output/
+
+# temporary files
+temp/
