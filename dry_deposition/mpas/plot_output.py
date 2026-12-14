@@ -88,7 +88,7 @@ def main():
         "output",
         nargs="?",
         type=Path,
-        default=Path("data/jw_480km/output.nc"),
+        default=Path("data/cfsr_480km/output.nc"),
         help="MPAS output file (default: %(default)s)",
     )
     parser.add_argument(
