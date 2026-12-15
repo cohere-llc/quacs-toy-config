@@ -14,7 +14,7 @@ Wesely parameterization.
 """
 
 import inspect
-from collections.abc import Callable, Iterable
+from collections.abc import Iterable
 from typing import Any
 
 import musica.mechanism_configuration as mc
@@ -80,7 +80,6 @@ class Chapman(MicmChemistry):
     def __init__(
         self,
         name: str,
-        conversion: Callable,
         dry_deposition_rate_constants: Iterable[Definition],
     ) -> None:
         super().__init__(
@@ -103,6 +102,5 @@ class Chapman(MicmChemistry):
             pressure=variables.air_pressure,
             air_density=variables.air_density,
             time_step=variables.time_step,
-            conversion=conversion,
             name=name,
         )

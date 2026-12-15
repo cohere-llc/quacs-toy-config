@@ -5,38 +5,80 @@
 from quacs import HOST_SIZED, PerCell, PerInterface, PerSurfaceCell
 
 
-class zonal_wind(PerCell[float]):
+class theta_m(PerCell[float]):
+    """Moist potential temperature: theta * (1 + q_v * R_v / R_d)"""
+
+    units = "K"
+
+
+class exner(PerCell[float]):
+    """Exner function"""
+
+    units = "1"
+
+
+class pressure_base(PerCell[float]):
+    """Base-state pressure"""
+
+    units = "Pa"
+
+
+class pressure_p(PerCell[float]):
+    """Pressure minus the base-state pressure"""
+
+    units = "Pa"
+
+
+class rho_zz(PerCell[float]):
+    """Dry air density divided by the vertical metric term"""
+
+    units = "kg m-3"
+
+
+class zz(PerCell[float]):
+    """Vertical metric term, d(zeta)/dz"""
+
+    units = "1"
+
+
+class qv(PerCell[float]):
+    """Water vapor mass mixing ratio in dry air"""
+
+    units = "kg kg-1"
+
+
+class uReconstructZonal(PerCell[float]):
     """Eastward wind at the centers of grid cells"""
 
     units = "m s-1"
 
 
-class meridional_wind(PerCell[float]):
+class uReconstructMeridional(PerCell[float]):
     """Northward wind at the centers of grid cells"""
 
     units = "m s-1"
 
 
-class interface_height(PerInterface[float]):
+class zgrid(PerInterface[float]):
     """Height of the interfaces between grid cells above mean sea level"""
 
     units = "m"
 
 
-class soil_moisture_by_layer(PerSurfaceCell[float]):
+class smois(PerSurfaceCell[float]):
     """Volume of water per volume of soil, in each soil layer from the top down"""
 
     units = "m3 m-3"
     extra_dimension = HOST_SIZED
 
 
-class grid_scale_precipitation(PerSurfaceCell[float]):
+class rainncv(PerSurfaceCell[float]):
     """Precipitation from the cloud microphysics in the last time step"""
 
     units = "mm"
 
 
-class convective_precipitation(PerSurfaceCell[float]):
+class raincv(PerSurfaceCell[float]):
     """Precipitation from the convection scheme in the last time step"""
 
     units = "mm"

@@ -301,9 +301,7 @@ cat > streams.atmosphere << EOF
     <var name="uReconstructZonal"/>
     <var name="uReconstructMeridional"/>
     <var_array name="scalars"/>
-    <var name="air_temperature"/>
-    <var name="air_pressure"/>
-    <var name="air_density"/>
+    <var name="exner"/>
 
     <!-- land cover and soil -->
     <var name="mminlu"/>

@@ -2,34 +2,45 @@
 # SPDX-License-Identifier: Apache-2.0
 """Sets initial values for gas-phase chemical species."""
 
-import species
-from quacs import QuacsState, attach_variables
+from collections.abc import Mapping
+
+import variables
+from quacs import QuacsState, VariableSpec
+from quacs.accessors import Variable
+from quacs.variables import Definition
 
 
-@attach_variables([species.oxygen.update(), species.ozone.update()])
 class InitialComposition:
-    """Sets the mass mixing ratios that the chemistry starts from, in every grid cell.
+    """Sets the concentration that each species starts from, in every grid cell.
 
-    The chemistry owns the species, so MPAS creates them as zero. This parameterization
-    runs once, before the first time step.
+    `mass_mixing_ratios` gives the mass mixing ratio in dry air [kg kg-1] for the
+    variable definition of each species. It is the same in every grid cell, and the
+    concentration follows from the density of the air. Each definition needs a
+    `molecular_weight_kg_mol`. A species that is not given is left as it is.
+
+    The chemistry owns the species, so the host application creates them as zero. This
+    parameterization runs once, before the first time step.
     """
 
     name = "initial_composition"
 
-    def __init__(self, oxygen: float = 0.2314, ozone: float = 1.0e-7) -> None:
-        self._oxygen = oxygen
-        self._ozone = ozone
+    def __init__(self, mass_mixing_ratios: Mapping[Definition, float]) -> None:
+        self._mass_mixing_ratios = dict(mass_mixing_ratios)
+
+    def register_variables(self) -> list[VariableSpec]:
+        return [
+            variables.dry_air_density.read_only(),
+            *(definition.update() for definition in self._mass_mixing_ratios),
+        ]
 
     def run(self, state: QuacsState) -> None:
-        def fill(
-            oxygen: species.oxygen,
-            ozone: species.ozone,
-            initial_oxygen: float,
-            initial_ozone: float,
-        ) -> None:
-            oxygen.set(initial_oxygen)
-            ozone.set(initial_ozone)
+        def fill(species: Variable, dry_air_density: Variable, moles_per_kg_of_air: float) -> None:
+            species.set(moles_per_kg_of_air * dry_air_density.get())
 
-        state.for_each_cell(
-            fill, initial_oxygen=self._oxygen, initial_ozone=self._ozone
-        )
+        for definition, mass_mixing_ratio in self._mass_mixing_ratios.items():
+            state.for_each_cell(
+                fill,
+                definition,
+                variables.dry_air_density,
+                mass_mixing_ratio / definition.molecular_weight_kg_mol,
+            )

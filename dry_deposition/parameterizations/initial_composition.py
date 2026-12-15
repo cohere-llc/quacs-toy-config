@@ -4,17 +4,19 @@
 
 from collections.abc import Mapping
 
+import variables
 from quacs import QuacsState, VariableSpec
 from quacs.accessors import Variable
 from quacs.variables import Definition
 
 
 class InitialComposition:
-    """Sets the amount that each species starts from, in every grid cell.
+    """Sets the concentration that each species starts from, in every grid cell.
 
-    `amounts` gives the amount for the variable definition of each species, in the
-    units that the host application holds the species in. A species that is not given
-    an amount is left as it is.
+    `mass_mixing_ratios` gives the mass mixing ratio in dry air [kg kg-1] for the
+    variable definition of each species. It is the same in every grid cell, and the
+    concentration follows from the density of the air. Each definition needs a
+    `molecular_weight_kg_mol`. A species that is not given is left as it is.
 
     The chemistry owns the species, so the host application creates them as zero. This
     parameterization runs once, before the first time step.
@@ -22,15 +24,23 @@ class InitialComposition:
 
     name = "initial_composition"
 
-    def __init__(self, amounts: Mapping[Definition, float]) -> None:
-        self._amounts = dict(amounts)
+    def __init__(self, mass_mixing_ratios: Mapping[Definition, float]) -> None:
+        self._mass_mixing_ratios = dict(mass_mixing_ratios)
 
     def register_variables(self) -> list[VariableSpec]:
-        return [definition.update() for definition in self._amounts]
+        return [
+            variables.dry_air_density.read_only(),
+            *(definition.update() for definition in self._mass_mixing_ratios),
+        ]
 
     def run(self, state: QuacsState) -> None:
-        def fill(species: Variable, amount: float) -> None:
-            species.set(amount)
+        def fill(species: Variable, dry_air_density: Variable, moles_per_kg_of_air: float) -> None:
+            species.set(moles_per_kg_of_air * dry_air_density.get())
 
-        for definition, amount in self._amounts.items():
-            state.for_each_cell(fill, definition, float(amount))
+        for definition, mass_mixing_ratio in self._mass_mixing_ratios.items():
+            state.for_each_cell(
+                fill,
+                definition,
+                variables.dry_air_density,
+                mass_mixing_ratio / definition.molecular_weight_kg_mol,
+            )

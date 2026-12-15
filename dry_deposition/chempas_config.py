@@ -6,23 +6,17 @@ using MICM."""
 import inspect
 
 import species
-import variables
 from mechanism import Chapman
-from mpas import MODIS_TO_WESELY, MpasAir, MpasSurface, fields
+from mpas import MAPPING, MODIS_TO_WESELY, tracers
 from parameterizations import InitialComposition, PhotoBomb
 from parameterizations.dry_deposition.wesely import (
     WESELY_DATA,
     WeselyDeposition,
     depositing_species,
 )
-from quacs.micm import mass_mixing_ratios
 from quacs.variables import is_definition
 
-# Convert between MPAS and MUSICA units for species amounts
-MOLECULAR_WEIGTHS = {
-    definition.name: definition.molecular_weight_kg_mol
-    for _, definition in inspect.getmembers(species, is_definition)
-}
+SPECIES = [definition for _, definition in inspect.getmembers(species, is_definition)]
 
 # The mass mixing ratios [kg kg-1] that the chemistry starts from, in every grid cell
 INITIAL_COMPOSITION = {
@@ -46,38 +40,13 @@ INITIAL_COMPOSITION = {
 # assumed to use its default land use data, MODIFIED_IGBP_MODIS_NOAH.
 wesely = WeselyDeposition(depositing_species(species), WESELY_DATA, MODIS_TO_WESELY)
 
-# defines the MICM parameterization for Chapman with the conversion to MPAS species amount units
-chapman = Chapman(
-    "chapman",
-    mass_mixing_ratios(variables.dry_air_density, MOLECULAR_WEIGTHS),
-    wesely.rates.values(),
-)
+chapman = Chapman("chapman", wesely.rates.values())
 
 # The parameterizations to run at each CheMPAS hook, in order.
 hooks = {
     "initial_conditions": [InitialComposition(INITIAL_COMPOSITION)],
-    "before_dynamics": [MpasAir(), MpasSurface(), PhotoBomb(), wesely, chapman],
+    "before_dynamics": [PhotoBomb(), wesely, chapman],
 }
 
-names = {
-    variables.moist_potential_temperature: "theta_m",
-    variables.exner_function: "exner",
-    variables.base_state_pressure: "pressure_base",
-    variables.perturbation_pressure: "pressure_p",
-    variables.scaled_dry_air_density: "rho_zz",
-    variables.vertical_metric: "zz",
-    variables.water_vapor: "qv",
-    variables.latitude: "latCell",
-    variables.time_step: "config_dt",
-    variables.month: "quacs_month",
-    variables.surface_temperature: "skintemp",
-    variables.surface_downward_shortwave_flux: "swdnb",
-    variables.snow_depth: "snowh",
-    variables.land_cover: "ivgtyp",
-    fields.zonal_wind: "uReconstructZonal",
-    fields.meridional_wind: "uReconstructMeridional",
-    fields.interface_height: "zgrid",
-    fields.soil_moisture_by_layer: "smois",
-    fields.grid_scale_precipitation: "rainncv",
-    fields.convective_precipitation: "raincv",
-}
+# How MPAS provides the variables that the parameterizations use
+mapping = {**MAPPING, **tracers(SPECIES)}

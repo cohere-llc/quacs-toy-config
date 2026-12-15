@@ -11,7 +11,6 @@ The simplified mechanism includes:
 """
 
 import inspect
-from collections.abc import Callable
 from typing import Any
 
 import musica.mechanism_configuration as mc
@@ -60,7 +59,7 @@ def is_micm_species(obj: Any) -> bool:
 
 
 class Chapman(MicmChemistry):
-    def __init__(self, name: str, conversion: Callable) -> None:
+    def __init__(self, name: str) -> None:
         super().__init__(
             mechanism,
             species={
@@ -78,6 +77,5 @@ class Chapman(MicmChemistry):
             pressure=variables.air_pressure,
             air_density=variables.air_density,
             time_step=variables.time_step,
-            conversion=conversion,
             name=name,
         )

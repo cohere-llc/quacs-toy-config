@@ -57,9 +57,9 @@ O = mc.Species(name="atomic_oxygen")
 # -------------------------------------------------------------------------
 
 class oxygen(PerCell[float], mc.Species):
-    """Molecular oxygen mixing ratio"""
+    """Molecular oxygen concentration"""
 
-    units = "mol mol-1"
+    units = "mol m-3"
     molecular_weight_kg_mol = 0.0319988  # kg mol-1
     transported = True
 
@@ -68,9 +68,9 @@ O2 = tracked(oxygen.own())
 
 
 class ozone(PerCell[float], mc.Species):
-    """Ozone mixing ratio"""
+    """Ozone concentration"""
 
-    units = "mol mol-1"
+    units = "mol m-3"
     molecular_weight_kg_mol = 0.0479982  # kg mol-1
     transported = True
     effective_Henrys_Law_Constant = van_t_hoff(1.13e-2, 2300.0)
@@ -86,9 +86,9 @@ O3 = tracked(ozone.own())
 
 
 class sulfur_dioxide(PerCell[float], mc.Species):
-    """Sulfur dioxide mixing ratio"""
+    """Sulfur dioxide concentration"""
 
-    units = "mol mol-1"
+    units = "mol m-3"
     molecular_weight_kg_mol = 0.064066  # kg mol-1
     transported = True
     effective_Henrys_Law_Constant = van_t_hoff(1.23e5, 3120.0)
@@ -106,9 +106,9 @@ SO2 = tracked(sulfur_dioxide.own())
 
 
 class hydrogen(PerCell[float], mc.Species):
-    """Molecular hydrogen mixing ratio"""
+    """Molecular hydrogen concentration"""
 
-    units = "mol mol-1"
+    units = "mol m-3"
     molecular_weight_kg_mol = 0.002016  # kg mol-1
     transported = True
     effective_Henrys_Law_Constant = van_t_hoff(7.8e-4, 500.0)
@@ -121,9 +121,9 @@ H2 = tracked(hydrogen.own())
 
 
 class carbon_monoxide(PerCell[float], mc.Species):
-    """Carbon monoxide mixing ratio"""
+    """Carbon monoxide concentration"""
 
-    units = "mol mol-1"
+    units = "mol m-3"
     molecular_weight_kg_mol = 0.02801  # kg mol-1
     transported = True
     effective_Henrys_Law_Constant = van_t_hoff(9.7e-4, 1300.0)
@@ -136,9 +136,9 @@ CO = tracked(carbon_monoxide.own())
 
 
 class peroxy_acetyl_nitrate(PerCell[float], mc.Species):
-    """Peroxyacetyl nitrate (C2H3NO5) mixing ratio"""
+    """Peroxyacetyl nitrate (C2H3NO5) concentration"""
 
-    units = "mol mol-1"
+    units = "mol m-3"
     molecular_weight_kg_mol = 0.12105  # kg mol-1
     transported = True
     effective_Henrys_Law_Constant = van_t_hoff(2.9, 5900.0)
@@ -166,9 +166,9 @@ PAN = tracked(peroxy_acetyl_nitrate.own())
 
 
 class nitrogen_dioxide(PerCell[float], mc.Species):
-    """Nitrogen dioxide mixing ratio"""
+    """Nitrogen dioxide concentration"""
 
-    units = "mol mol-1"
+    units = "mol m-3"
     molecular_weight_kg_mol = 0.046  # kg mol-1
     transported = True
     effective_Henrys_Law_Constant = van_t_hoff(6.4e-3, 2500.0)
@@ -180,9 +180,9 @@ NO2 = tracked(nitrogen_dioxide.own())
 
 
 class nitrogen_monoxide(PerCell[float], mc.Species):
-    """Nitrogen monoxide mixing ratio"""
+    """Nitrogen monoxide concentration"""
 
-    units = "mol mol-1"
+    units = "mol m-3"
     molecular_weight_kg_mol = 0.03  # kg mol-1
     transported = True
     effective_Henrys_Law_Constant = van_t_hoff(1.9e-3, 1480.0)
@@ -194,9 +194,9 @@ NO = tracked(nitrogen_monoxide.own())
 
 
 class nitric_acid(PerCell[float], mc.Species):
-    """Nitric acid (HNO3) mixing ratio"""
+    """Nitric acid (HNO3) concentration"""
 
-    units = "mol mol-1"
+    units = "mol m-3"
     molecular_weight_kg_mol = 0.063  # kg mol-1
     transported = True
     effective_Henrys_Law_Constant = van_t_hoff(2.1e5, 8700.0)
@@ -208,9 +208,9 @@ HNO3 = tracked(nitric_acid.own())
 
 
 class hydrogen_peroxide(PerCell[float], mc.Species):
-    """Hydrogen peroxide (H2O2) mixing ratio"""
+    """Hydrogen peroxide (H2O2) concentration"""
 
-    units = "mol mol-1"
+    units = "mol m-3"
     molecular_weight_kg_mol = 0.034
     transported = True
     effective_Henrys_Law_Constant = van_t_hoff(8.3e4, 7400.0)
@@ -222,9 +222,9 @@ H2O2 = tracked(hydrogen_peroxide.own())
 
 
 class formaldehyde(PerCell[float], mc.Species):
-    """Formaldehyde (CH2O) mixing ratio"""
+    """Formaldehyde (CH2O) concentration"""
 
-    units = "mol mol-1"
+    units = "mol m-3"
     molecular_weight_kg_mol = 0.03  # kg mol-1
     transported = True
     effective_Henrys_Law_Constant = van_t_hoff(3.2e3, 7200.0)
@@ -236,9 +236,9 @@ CH2O = tracked(formaldehyde.own())
 
 
 class methyl_hydroperoxide(PerCell[float], mc.Species):
-    """Methyl hydroperoxide (CH3OOH) mixing ratio"""
+    """Methyl hydroperoxide (CH3OOH) concentration"""
 
-    units = "mol mol-1"
+    units = "mol m-3"
     molecular_weight_kg_mol = 0.048  # kg mol-1
     transported = True
     effective_Henrys_Law_Constant = van_t_hoff(3.1e2, 5200.0)
@@ -250,9 +250,9 @@ CH3OOH = tracked(methyl_hydroperoxide.own())
 
 
 class ammonia(PerCell[float], mc.Species):
-    """Ammonia (NH3) mixing ratio"""
+    """Ammonia (NH3) concentration"""
 
-    units = "mol mol-1"
+    units = "mol m-3"
     molecular_weight_kg_mol = 0.017
     transported = True
     effective_Henrys_Law_Constant = van_t_hoff(5.8e4, 4085.0)
@@ -264,9 +264,9 @@ NH3 = tracked(ammonia.own())
 
 
 class methane(PerCell[float], mc.Species):
-    """Methane (CH4) mixing ratio"""
+    """Methane (CH4) concentration"""
 
-    units = "mol mol-1"
+    units = "mol m-3"
     molecular_weight_kg_mol = 0.016  # kg mol-1
     transported = True
     effective_Henrys_Law_Constant = van_t_hoff(1.3e-3, 1700.0)

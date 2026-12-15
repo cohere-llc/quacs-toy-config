@@ -267,7 +267,7 @@ land cover information needed by the Wesely dry deposition parameterization.
 
 2. Plot the output and save it to the mounted folder:
    ```bash
-   python3 quacs-toy-config/chapman/mpas/plot_output.py --outdir /output
+   python3 quacs-toy-config/dry_deposition/mpas/plot_output.py --outdir /output
    ```
 
    You should see something like:

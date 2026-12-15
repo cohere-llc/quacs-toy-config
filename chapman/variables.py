@@ -5,48 +5,6 @@
 from quacs import PerCell, PerColumn, PerDomain
 
 
-class moist_potential_temperature(PerCell[float]):
-    """Moist potential temperature: theta * (1 + q_v * R_v / R_d)"""
-
-    units = "K"
-
-
-class exner_function(PerCell[float]):
-    """Exner function"""
-
-    units = "1"
-
-
-class base_state_pressure(PerCell[float]):
-    """Base-state pressure"""
-
-    units = "Pa"
-
-
-class perturbation_pressure(PerCell[float]):
-    """Pressure minus the base-state pressure"""
-
-    units = "Pa"
-
-
-class scaled_dry_air_density(PerCell[float]):
-    """Dry air density divided by the vertical metric term"""
-
-    units = "kg m-3"
-
-
-class vertical_metric(PerCell[float]):
-    """Vertical metric term, d(zeta)/dz"""
-
-    units = "1"
-
-
-class water_vapor(PerCell[float]):
-    """Water vapor mass mixing ratio in dry air"""
-
-    units = "kg kg-1"
-
-
 class latitude(PerColumn[float]):
     """Latitude"""
 

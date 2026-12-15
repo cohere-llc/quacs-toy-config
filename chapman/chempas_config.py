@@ -5,41 +5,26 @@
 import inspect
 
 import species
-import variables
 from mechanism import Chapman
-from mpas import MpasAir
+from mpas import MAPPING, tracers
 from parameterizations import InitialComposition, PhotoBomb
-from quacs.micm import mass_mixing_ratios
+from quacs.variables import is_definition
 
-# Convert between MPAS and MUSICA units for species amounts
-MOLECULAR_WEIGTHS = {
-    cls.name: cls.molecular_weight_kg_mol
-    for _, cls in inspect.getmembers(species, inspect.isclass)
-    if cls.__module__ == species.__name__ and hasattr(cls, "molecular_weight_kg_mol")
+SPECIES = [definition for _, definition in inspect.getmembers(species, is_definition)]
+
+# The mass mixing ratios [kg kg-1] that the chemistry starts from, in every grid cell
+INITIAL_COMPOSITION = {
+    species.oxygen: 0.2314,
+    species.ozone: 1.0e-7,
 }
 
-# defines the MICM parameterization for Chapman with the conversion to MPAS species amount units
-chapman = Chapman(
-    "chapman", mass_mixing_ratios(variables.dry_air_density, MOLECULAR_WEIGTHS)
-)
+chapman = Chapman("chapman")
 
 # The parameterizations to run at each CheMPAS hook, in order.
 hooks = {
-    "initial_conditions": [InitialComposition()],
-    "before_dynamics": [MpasAir(), PhotoBomb(), chapman],
+    "initial_conditions": [InitialComposition(INITIAL_COMPOSITION)],
+    "before_dynamics": [PhotoBomb(), chapman],
 }
 
-# The MPAS names of the variables used by this set of parameterizations. `config_dt` is a
-# namelist option. A variable with one value for the whole domain can be mapped to a
-# namelist option in this way.
-names = {
-    variables.moist_potential_temperature: "theta_m",
-    variables.exner_function: "exner",
-    variables.base_state_pressure: "pressure_base",
-    variables.perturbation_pressure: "pressure_p",
-    variables.scaled_dry_air_density: "rho_zz",
-    variables.vertical_metric: "zz",
-    variables.water_vapor: "qv",
-    variables.latitude: "latCell",
-    variables.time_step: "config_dt",
-}
+# How MPAS provides the variables that the parameterizations use
+mapping = {**MAPPING, **tracers(SPECIES)}

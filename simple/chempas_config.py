@@ -20,6 +20,6 @@ hooks = {
 # Here we map the variables used by the parameterization set to the MPAS
 # variable names. We only need entries here when the names differ between
 # MPAS and the parameterization set variables.
-names = {
+mapping = {
     variables.base_state_pressure: "pressure_base",
 }

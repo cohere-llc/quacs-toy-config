@@ -3,12 +3,11 @@
 
 from . import fields
 from .land_cover import MODIS_TO_WESELY
-from .mpas_air import MpasAir
-from .mpas_surface import MpasSurface
+from .mapping import MAPPING, tracers
 
 __all__ = [
+    "MAPPING",
     "MODIS_TO_WESELY",
-    "MpasAir",
-    "MpasSurface",
     "fields",
+    "tracers",
 ]
