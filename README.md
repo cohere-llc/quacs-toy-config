@@ -243,4 +243,44 @@ O + O3     -> O2 + O2
 
 ### Run simplified Chapman with Wesely dry deposition
 
+This is the same as the QUACS configuration above, but with additional species
+added and dry deposition applied to most of the species during the solve.
+
+This one runs with a different MPAS configuration that can supply the
+land cover information needed by the Wesely dry deposition parameterization.
+
+0. If you haven't yet downloaded the data while in the container, run:
+   ```bash
+   quacs/download_data.sh data
+   ```
+
+1. Run the Chapman configuration with `NPROC` cores with:
+   ```bash
+   quacs-toy-config/dry_deposition/run_chempas_config.sh [NPROC]
+   ```
+
+   The species are in the output file, with the variables that the parameterizations
+   set:
+   ```bash
+   ncdump -h data/cfsr_480km/output.nc | grep -E "ozone|oxygen|air_"
+   ```
+
+2. Plot the output and save it to the mounted folder:
+   ```bash
+   python3 quacs-toy-config/chapman/mpas/plot_output.py --outdir /output
+   ```
+
+   You should see something like:
+   ```
+   ozone at the start, everywhere:         0.100 mg kg-1
+   ozone at the end, highest level:        0.416 to 4.064 mg kg-1
+   ozone at the end, lowest level:         0.100 mg kg-1
+   smallest and largest oxygen at the end: 0.2314 and 0.2314 kg kg-1
+   ```
+
+   You should also see two images in the output folder:
+
+   ![Ozone profiles](dry_deposition/expected_plots/ozone_profiles.png)
+
+   ![Ozone maps](dry_deposition/expected_plots/ozone_maps.png)
 
