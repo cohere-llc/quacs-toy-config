@@ -239,6 +239,17 @@ class LandCoverSet[LCT=LandCoverTypes, SNS=Seasons]:
     """
 
     canopy_aerodynamic_resistance: dict[LCT, SeasonalValues[SNS]]
+    """ Aerodynamic resistance to lower canopy [s/m]
+    
+    Once a gas molecule makes it down through the turbulent air above the canopy (Ra)
+    and through the quasi-laminar layer (Rb), it still has to diffuse through the canopy
+    air space to reach the lower canopy surfaces and ground.
+    
+    This resistance is large for dense forests and zero for water and desert because
+    there's no canopy. This resistance doesn't depend much on season, canopy
+    aerodynamics are controlled by canopy structure (height, density) not by leaf
+    phenology.
+    """
 
     roughness_length: dict[LCT, SeasonalValues[SNS]]
     """Roughness length [m]
