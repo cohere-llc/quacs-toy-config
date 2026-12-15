@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Data types for the Wesely dry deposition scheme."""
 
+from ._helpers import depositing_species
 from .land_data import WESELY_DATA, soil_uptake
 from .types import (
     LamarqueUptake,
@@ -14,7 +15,7 @@ from .types import (
     Species,
     WetLeaf,
 )
-from .wesely import WeselyDeposition, depositing_species, loss_rate_name
+from .wesely import WeselyDeposition, loss_rate_name
 
 __all__ = [
     "WESELY_DATA",
