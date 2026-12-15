@@ -74,7 +74,15 @@ def validate(
     land_cover: LandCoverSet[Any, Any],
     categories: Mapping[int, Any],
 ) -> None:
-    """Raises a `ValueError` that lists everything the scheme needs and was not given."""
+    """Raises a `ValueError` that lists everything the scheme needs and was not given.
+    
+    The validation checks that:
+    - each land cover type is associated with a non-negative index
+    - each month is mapped to a season
+    - species included in the calculations have the required data and functions
+    - per-species configurations have valid combinations of optional parameters set
+    - seasonal data has a value for every season
+    """
     problems: list[str] = []
     if not categories or any(
         isinstance(index, bool) or not isinstance(index, int) or index < 0 for index in categories
@@ -161,7 +169,7 @@ def tables(
 
     The land cover arrays are indexed by the host application's category number, then
     by season. The species arrays are indexed by the position of the species in
-    `species`. `known` says which category numbers have a land cover type.
+    `species`. `known` says which category numbers have an associated land cover type.
     """
     seasons = _seasons(land_cover)
     wesely = [definition.wesely for definition in species]
