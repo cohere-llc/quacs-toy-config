@@ -8,16 +8,21 @@ The simplified mechanism includes:
     O + O2 + M -> O3 + M
     O3 + light -> O + O2
     O + O3     -> O2 + O2
+
+The mechanism has been expanded to include dry deposition of several gases using the
+Wesely parameterization.
 """
 
 import inspect
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from typing import Any
 
 import musica.mechanism_configuration as mc
 import species
 import variables
+from parameterizations.dry_deposition.wesely import depositing_species, loss_rate_name
 from quacs.micm import MicmChemistry
+from quacs.variables import Definition
 from species import *
 
 PER_MOLE = 6.02214076e23 * 1.0e-6  # cm3 molecule-1 to m3 mol-1
@@ -25,12 +30,27 @@ PER_MOLE = 6.02214076e23 * 1.0e-6  # cm3 molecule-1 to m3 mol-1
 # third-body species (parameterized by MICM as air density)
 M = mc.Species(name="M", is_third_body=True)
 
+def is_micm_species(obj: Any) -> bool:
+    return isinstance(obj, mc.Species)
+
+micm_species = {s.name: s for _, s in inspect.getmembers(species, is_micm_species)}
+
 # Phase definitions
-gas = mc.Phase(name="gas", species=[O, O2, O3, M])
+gas = mc.Phase(name="gas", species=[*micm_species.values(), M])
+
+# dry deposition reactions
+dry_deposition = [
+    mc.FirstOrderLoss(
+        name=loss_rate_name(definition).removeprefix("LOSS."),
+        reactants=[micm_species[definition.name]],
+        gas_phase=gas,
+    )
+    for definition in depositing_species(species)
+]
 
 mechanism = mc.Mechanism(
     name="Chapman",
-    species=[O, O2, O3, M],
+    species=[*micm_species.values(), M],
     phases=[gas],
     reactions=[
         mc.Photolysis(name="O2", reactants=[O2], products=[(O, 2)], gas_phase=gas),
@@ -51,28 +71,33 @@ mechanism = mc.Mechanism(
             products=[(O2, 2)],
             gas_phase=gas,
         ),
+        *dry_deposition,
     ],
 )
 
 
-def is_micm_species(obj: Any) -> bool:
-    return isinstance(obj, mc.Species)
-
-
 class Chapman(MicmChemistry):
-    def __init__(self, name: str, conversion: Callable) -> None:
+    def __init__(
+        self,
+        name: str,
+        conversion: Callable,
+        dry_deposition_rate_constants: Iterable[Definition],
+    ) -> None:
         super().__init__(
             mechanism,
             species={
-                s.name: species.host_variables.get(s.name)
-                for _, s in inspect.getmembers(species, is_micm_species)
+                key: species.host_variables.get(key)
+                for key in micm_species
             },
             rate_parameters={
-                rc.name: rc
-                for _, rc in inspect.getmembers(variables, inspect.isclass)
-                if rc.__module__ == variables.__name__
-                and hasattr(rc, "is_rate_constant")
-                and rc.is_rate_constant
+                **{
+                    rc.name: rc
+                    for _, rc in inspect.getmembers(variables, inspect.isclass)
+                    if rc.__module__ == variables.__name__
+                    and hasattr(rc, "is_rate_constant")
+                    and rc.is_rate_constant
+                },
+                **{rc.name: rc for rc in dry_deposition_rate_constants},
             },
             temperature=variables.air_temperature,
             pressure=variables.air_pressure,

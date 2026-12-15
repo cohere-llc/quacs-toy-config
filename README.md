@@ -240,3 +240,7 @@ O + O3     -> O2 + O2
    ![Ozone maps](chapman/expected_plots/ozone_maps.png)
 
 ---
+
+### Run simplified Chapman with Wesely dry deposition
+
+

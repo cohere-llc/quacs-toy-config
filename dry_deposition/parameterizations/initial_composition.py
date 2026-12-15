@@ -2,34 +2,35 @@
 # SPDX-License-Identifier: Apache-2.0
 """Sets initial values for gas-phase chemical species."""
 
-import species
-from quacs import QuacsState, attach_variables
+from collections.abc import Mapping
+
+from quacs import QuacsState, VariableSpec
+from quacs.accessors import Variable
+from quacs.variables import Definition
 
 
-@attach_variables([species.oxygen.update(), species.ozone.update()])
 class InitialComposition:
-    """Sets the mass mixing ratios that the chemistry starts from, in every grid cell.
+    """Sets the amount that each species starts from, in every grid cell.
 
-    The chemistry owns the species, so MPAS creates them as zero. This parameterization
-    runs once, before the first time step.
+    `amounts` gives the amount for the variable definition of each species, in the
+    units that the host application holds the species in. A species that is not given
+    an amount is left as it is.
+
+    The chemistry owns the species, so the host application creates them as zero. This
+    parameterization runs once, before the first time step.
     """
 
     name = "initial_composition"
 
-    def __init__(self, oxygen: float = 0.2314, ozone: float = 1.0e-7) -> None:
-        self._oxygen = oxygen
-        self._ozone = ozone
+    def __init__(self, amounts: Mapping[Definition, float]) -> None:
+        self._amounts = dict(amounts)
+
+    def register_variables(self) -> list[VariableSpec]:
+        return [definition.update() for definition in self._amounts]
 
     def run(self, state: QuacsState) -> None:
-        def fill(
-            oxygen: species.oxygen,
-            ozone: species.ozone,
-            initial_oxygen: float,
-            initial_ozone: float,
-        ) -> None:
-            oxygen.set(initial_oxygen)
-            ozone.set(initial_ozone)
+        def fill(species: Variable, amount: float) -> None:
+            species.set(amount)
 
-        state.for_each_cell(
-            fill, initial_oxygen=self._oxygen, initial_ozone=self._ozone
-        )
+        for definition, amount in self._amounts.items():
+            state.for_each_cell(fill, definition, float(amount))
